@@ -98,7 +98,7 @@ jobs:
         run: |
           cargo install --locked tauri-cli --version "^2"
           cargo tauri build --bundles nsis
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: desktop/src-tauri/target/release/bundle/nsis/*.exe
           generate_release_notes: true
