@@ -1,0 +1,143 @@
+# Seed ontology of the knowledge base (ADR-0010). Disciplines are the hubs of the knowledge graph; extracted
+# concepts and practice cards attach to them. Conditions are the controlled vocabulary that links practice cards
+# to dataset signals computed from the profile (aeris.knowledge.signals), so retrieval needs no LLM at run time.
+
+disciplines:
+  problem_framing:
+    name: Problem framing & success criteria
+    phases: [UNDERSTAND]
+    description: Turning a business question into an ML task, choosing the target, the unit of prediction, the metric that matches the decision and the baseline to beat.
+  data_quality:
+    name: Data quality & validation
+    phases: [UNDERSTAND, EDA, PREPARE]
+    description: Detecting missing, duplicated, inconsistent, mislabeled or out-of-range data and deciding how each issue is handled.
+  eda:
+    name: Exploratory data analysis
+    phases: [EDA]
+    description: Distributions, relationships, target behaviour, ordering and group structure, read from statistics and plots before modeling.
+  data_cleaning:
+    name: Data cleaning & imputation
+    phases: [PREPARE]
+    description: Imputation strategies, outlier treatment, type fixing and deduplication applied inside the cross-validation loop.
+  feature_engineering:
+    name: Feature engineering & encoding
+    phases: [PREPARE, REFINE]
+    description: Scaling, transforms, categorical encoding, interactions, binning, date and text features, and feature selection.
+  leakage:
+    name: Data leakage prevention
+    phases: [UNDERSTAND, EDA, PREPARE, BASELINE]
+    description: Target leakage, train-test contamination, preprocessing fitted on all data, future information and duplicated entities across splits.
+  validation_design:
+    name: Validation design
+    phases: [PREPARE, BASELINE]
+    description: Holdout and cross-validation schemes (stratified, grouped, time-ordered, repeated, nested) that estimate generalization honestly.
+  metrics:
+    name: Evaluation metrics
+    phases: [UNDERSTAND, BASELINE, FINALIZE]
+    description: Choosing and interpreting classification, regression, ranking and clustering metrics, thresholds and cost-sensitive evaluation.
+  model_selection:
+    name: Model selection
+    phases: [BASELINE, SEARCH]
+    description: Which model families to try for a data regime, baselines, the bias-variance trade-off and comparing candidates fairly.
+  hyperparameter_tuning:
+    name: Hyperparameter optimization
+    phases: [SEARCH, REFINE]
+    description: Search spaces, Bayesian optimization, early stopping, pruning, budgets and avoiding overfitting the validation set.
+  gradient_boosting:
+    name: Gradient boosted trees
+    phases: [SEARCH, REFINE]
+    description: LightGBM, XGBoost and CatBoost behaviour, key parameters, categorical handling, constraints and GPU training.
+  deep_learning_tabular:
+    name: Deep learning for tabular data
+    phases: [SEARCH, REFINE]
+    description: MLP, ResNet, transformer and ensemble-style networks for tables, their tuning playbook and when they pay off.
+  ensembling:
+    name: Ensembling & stacking
+    phases: [REFINE]
+    description: Bagging, boosting, stacking, blending and greedy ensemble selection on out-of-fold predictions.
+  imbalanced_learning:
+    name: Imbalanced learning
+    phases: [PREPARE, BASELINE, SEARCH]
+    description: Class weights, resampling inside folds, threshold moving and metrics that stay informative under imbalance.
+  time_series_validation:
+    name: Temporal data & drift-aware validation
+    phases: [EDA, PREPARE]
+    description: Ordered data, forward-chaining splits, lag features without look-ahead and non-stationarity.
+  calibration:
+    name: Probability calibration & thresholds
+    phases: [REFINE, FINALIZE]
+    description: Reliability diagrams, Platt and isotonic calibration, Brier score and decision thresholds.
+  interpretability:
+    name: Interpretability & explainability
+    phases: [FINALIZE, REPORT]
+    description: Permutation importance, SHAP, partial dependence and their pitfalls with correlated features.
+  fairness:
+    name: Fairness & responsible AI
+    phases: [UNDERSTAND, FINALIZE, REPORT]
+    description: Types of bias, group fairness metrics, disaggregated evaluation and mitigation trade-offs.
+  statistics:
+    name: Statistical inference
+    phases: [EDA, BASELINE, FINALIZE]
+    description: Uncertainty, confidence intervals, bootstrap, hypothesis tests, multiple comparisons and paradoxes that mislead analyses.
+  unsupervised:
+    name: Clustering & dimensionality reduction
+    phases: [EDA, SEARCH]
+    description: Choosing clustering algorithms, scaling, the number of clusters, internal validation indices and embeddings.
+  reproducibility:
+    name: Reproducibility & experiment tracking
+    phases: [BASELINE, SEARCH, FINALIZE]
+    description: Seeds, versioned data and code, logged experiments, deterministic pipelines and model persistence.
+  mlops:
+    name: Deployment, MLOps & monitoring
+    phases: [FINALIZE, REPORT]
+    description: Packaging, serving, testing ML systems, monitoring data and prediction drift, and retraining policies.
+  communication:
+    name: Communication & reporting
+    phases: [REPORT]
+    description: Reporting results with uncertainty, limitations and business impact, model cards and stakeholder communication.
+  performance:
+    name: Compute performance & hardware
+    phases: [SEARCH]
+    description: Making training and inference fast, parallelism, memory, GPU acceleration and scaling to large data.
+
+# Dataset/run signals a practice card may require (all must hold). Computed in aeris.knowledge.signals.
+conditions:
+  binary: binary classification task
+  multiclass: multiclass classification task
+  regression: regression task
+  clustering: clustering task
+  small_data: fewer than 1,000 rows
+  large_data: more than 100,000 rows
+  wide_data: many features relative to rows (features > rows / 10) or more than 500 features
+  imbalanced: minority class below 10%
+  severe_imbalance: minority class below 1%
+  missing_values: at least one column has missing values
+  heavy_missing: a column has more than 30% missing values
+  categorical_features: at least one categorical feature
+  high_cardinality: a categorical feature with more than 50 levels
+  text_features: free-text columns present
+  datetime_features: date/time columns present
+  time_ordered: rows are ordered in time or a time column is set
+  grouped: a group/entity column is set or repeated entities are suspected
+  duplicates: duplicate or conflicting duplicate rows exist
+  outliers: numeric columns with many IQR outliers
+  skewed_target: regression target with strong skew
+  suspected_ids: identifier-like columns detected
+  leakage_suspect: leakage check flagged columns
+  overfitting: large gap between train and CV score
+  unstable_cv: high CV standard deviation relative to the mean
+  gpu_available: a supported GPU is available
+
+concept_kinds: [technique, metric, model_family, pitfall, principle, data_issue, statistic, library, concept]
+
+relations:
+  mitigates: the subject reduces or fixes the object (e.g. stratified k-fold mitigates unstable estimates)
+  causes: the subject leads to the object (e.g. fitting the scaler on all data causes leakage)
+  detects: the subject reveals the object
+  requires: the subject needs the object to be valid
+  evaluates: the subject measures the object
+  alternative_to: the subject can replace the object
+  part_of: the subject is a component or kind of the object
+  applies_to: the subject is used for the object
+  contraindicated_for: the subject should not be used for the object
+  implemented_by: the subject is provided by the object (a library or class)

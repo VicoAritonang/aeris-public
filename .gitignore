@@ -1,0 +1,38 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+node_modules/
+dist/
+backend/aeris/web/static/
+desktop/src-tauri/target/
+.aeris/
+aeris-workspace/
+backend/native/target/
+
+# local scratch, backups and build outputs (never published)
+.scratch_*/
+.ui-backup/
+.claude/settings.local.json
+desktop/dist-installer/
+desktop/*.log
+*.log
+backend/build/
+backend/dist/
+
+# knowledge base build cache (downloads, LLM responses, embeddings)
+.kb_cache/
+
+# regenerable with `aeris knowledge export`
+knowledge-export/
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/
+
+# public website build (pnpm build:site)
+frontend/dist-site/

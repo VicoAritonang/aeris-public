@@ -1,0 +1,886 @@
+# Knowledge sources (ADR-0010). Only openly licensed material is fetched and stored; every chunk keeps its
+# source URL and license. Add your own sources in <workspace>/knowledge/sources.yaml (same format) and run
+# `aeris knowledge build`. format: rst | md | html | wikipedia
+sources:
+  - id: scikit-learn-scikit-learn-doc-common-pitfalls
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/common_pitfalls.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [leakage, data_cleaning, validation_design]
+  - id: scikit-learn-scikit-learn-doc-modules-cross-validation
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/cross_validation.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [validation_design]
+  - id: scikit-learn-scikit-learn-doc-modules-model-evaluation
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/model_evaluation.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [metrics]
+  - id: scikit-learn-scikit-learn-doc-modules-grid-search
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/grid_search.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [hyperparameter_tuning]
+  - id: scikit-learn-scikit-learn-doc-modules-preprocessing
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/preprocessing.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [feature_engineering]
+  - id: scikit-learn-scikit-learn-doc-modules-impute
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/impute.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [data_cleaning]
+  - id: scikit-learn-scikit-learn-doc-modules-feature-selection
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/feature_selection.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [feature_engineering]
+  - id: scikit-learn-scikit-learn-doc-modules-calibration
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/calibration.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [calibration]
+  - id: scikit-learn-scikit-learn-doc-modules-permutation-importance
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/permutation_importance.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [interpretability]
+  - id: scikit-learn-scikit-learn-doc-modules-partial-dependence
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/partial_dependence.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [interpretability]
+  - id: scikit-learn-scikit-learn-doc-modules-ensemble
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/ensemble.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [ensembling, gradient_boosting]
+  - id: scikit-learn-scikit-learn-doc-modules-learning-curve
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/learning_curve.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-compose
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/compose.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [feature_engineering, leakage]
+  - id: scikit-learn-scikit-learn-doc-modules-clustering
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/clustering.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [unsupervised]
+  - id: scikit-learn-scikit-learn-doc-modules-outlier-detection
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/outlier_detection.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [data_cleaning]
+  - id: scikit-learn-scikit-learn-doc-modules-classification-threshold
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/classification_threshold.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [calibration, metrics]
+  - id: scikit-learn-scikit-learn-doc-model-persistence
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/model_persistence.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [mlops, reproducibility]
+  - id: scikit-learn-scikit-learn-doc-modules-semi-supervised
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/semi_supervised.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-multiclass
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/multiclass.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-neighbors
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/neighbors.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-svm
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/svm.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-linear-model
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/linear_model.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-tree
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/tree.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [model_selection]
+  - id: scikit-learn-scikit-learn-doc-modules-decomposition
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/decomposition.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [unsupervised]
+  - id: scikit-learn-scikit-learn-doc-modules-manifold
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/manifold.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [unsupervised]
+  - id: scikit-learn-scikit-learn-doc-modules-neural-networks-supervised
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/neural_networks_supervised.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [deep_learning_tabular]
+  - id: scikit-learn-scikit-learn-doc-computing-computational-performance
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/computing/computational_performance.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [performance]
+  - id: scikit-learn-scikit-learn-doc-modules-array-api
+    url: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/modules/array_api.rst
+    format: rst
+    license: BSD-3-Clause
+    publisher: scikit-learn developers
+    disciplines: [performance]
+  - id: microsoft-lightgbm-docs-parameters-tuning
+    url: https://raw.githubusercontent.com/microsoft/LightGBM/master/docs/Parameters-Tuning.rst
+    format: rst
+    license: MIT
+    publisher: Microsoft LightGBM
+    disciplines: [gradient_boosting, hyperparameter_tuning]
+  - id: microsoft-lightgbm-docs-features
+    url: https://raw.githubusercontent.com/microsoft/LightGBM/master/docs/Features.rst
+    format: rst
+    license: MIT
+    publisher: Microsoft LightGBM
+    disciplines: [gradient_boosting]
+  - id: microsoft-lightgbm-docs-advanced-topics
+    url: https://raw.githubusercontent.com/microsoft/LightGBM/master/docs/Advanced-Topics.rst
+    format: rst
+    license: MIT
+    publisher: Microsoft LightGBM
+    disciplines: [gradient_boosting]
+  - id: microsoft-lightgbm-docs-gpu-performance
+    url: https://raw.githubusercontent.com/microsoft/LightGBM/master/docs/GPU-Performance.rst
+    format: rst
+    license: MIT
+    publisher: Microsoft LightGBM
+    disciplines: [performance, gradient_boosting]
+  - id: dmlc-xgboost-doc-tutorials-param-tuning
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/tutorials/param_tuning.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [gradient_boosting, hyperparameter_tuning]
+  - id: dmlc-xgboost-doc-tutorials-categorical
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/tutorials/categorical.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [gradient_boosting, feature_engineering]
+  - id: dmlc-xgboost-doc-tutorials-monotonic
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/tutorials/monotonic.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [gradient_boosting]
+  - id: dmlc-xgboost-doc-tutorials-model
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/tutorials/model.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [gradient_boosting]
+  - id: dmlc-xgboost-doc-gpu-index
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/gpu/index.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [performance, gradient_boosting]
+  - id: dmlc-xgboost-doc-tutorials-feature-interaction-constraint
+    url: https://raw.githubusercontent.com/dmlc/xgboost/master/doc/tutorials/feature_interaction_constraint.rst
+    format: rst
+    license: Apache-2.0
+    publisher: XGBoost developers
+    disciplines: [gradient_boosting]
+  - id: catboost-catboost-catboost-docs-en-concepts-parameter-tuning
+    url: https://raw.githubusercontent.com/catboost/catboost/master/catboost/docs/en/concepts/parameter-tuning.md
+    format: md
+    license: Apache-2.0
+    publisher: CatBoost developers
+    disciplines: [gradient_boosting, hyperparameter_tuning]
+  - id: catboost-catboost-catboost-docs-en-concepts-algorithm-main-stages-cat-to-numberi
+    url: https://raw.githubusercontent.com/catboost/catboost/master/catboost/docs/en/concepts/algorithm-main-stages_cat-to-numberic.md
+    format: md
+    license: Apache-2.0
+    publisher: CatBoost developers
+    disciplines: [gradient_boosting, feature_engineering]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-introduction
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/introduction.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-over-sampling
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/over_sampling.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-under-sampling
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/under_sampling.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-ensemble
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/ensemble.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning, ensembling]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-common-pitfalls
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/common_pitfalls.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning, leakage]
+  - id: scikit-learn-contrib-imbalanced-learn-doc-metrics
+    url: https://raw.githubusercontent.com/scikit-learn-contrib/imbalanced-learn/master/doc/metrics.rst
+    format: rst
+    license: MIT
+    publisher: imbalanced-learn developers
+    disciplines: [imbalanced_learning, metrics]
+  - id: google-research-tuning-playbook-readme
+    url: https://raw.githubusercontent.com/google-research/tuning_playbook/main/README.md
+    format: md
+    license: CC-BY-4.0
+    publisher: Google Research (Deep Learning Tuning Playbook)
+    disciplines: [deep_learning_tabular, hyperparameter_tuning]
+  - id: fairlearn-fairlearn-docs-user-guide-fairness-in-machine-learning
+    url: https://raw.githubusercontent.com/fairlearn/fairlearn/main/docs/user_guide/fairness_in_machine_learning.rst
+    format: rst
+    license: MIT
+    publisher: Fairlearn contributors
+    disciplines: [fairness]
+  - id: fairlearn-fairlearn-docs-user-guide-assessment-index
+    url: https://raw.githubusercontent.com/fairlearn/fairlearn/main/docs/user_guide/assessment/index.rst
+    format: rst
+    license: MIT
+    publisher: Fairlearn contributors
+    disciplines: [fairness]
+  - id: fairlearn-fairlearn-docs-user-guide-mitigation-index
+    url: https://raw.githubusercontent.com/fairlearn/fairlearn/main/docs/user_guide/mitigation/index.rst
+    format: rst
+    license: MIT
+    publisher: Fairlearn contributors
+    disciplines: [fairness]
+  - id: optuna-optuna-docs-source-faq
+    url: https://raw.githubusercontent.com/optuna/optuna/master/docs/source/faq.rst
+    format: rst
+    license: MIT
+    publisher: Optuna contributors
+    disciplines: [hyperparameter_tuning]
+  - id: guides-rules-of-ml
+    url: https://developers.google.com/machine-learning/guides/rules-of-ml
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops, problem_framing, feature_engineering]
+  - id: problem-framing-problem-framing
+    url: https://developers.google.com/machine-learning/problem-framing/problem-framing
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [problem_framing]
+  - id: problem-framing-ml-framing
+    url: https://developers.google.com/machine-learning/problem-framing/ml-framing
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [problem_framing]
+  - id: crash-course-numerical-data
+    url: https://developers.google.com/machine-learning/crash-course/numerical-data
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [eda, feature_engineering]
+  - id: crash-course-numerical-data-normalization
+    url: https://developers.google.com/machine-learning/crash-course/numerical-data/normalization
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [feature_engineering]
+  - id: crash-course-numerical-data-binning
+    url: https://developers.google.com/machine-learning/crash-course/numerical-data/binning
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [feature_engineering]
+  - id: crash-course-numerical-data-scrubbing
+    url: https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [data_quality]
+  - id: crash-course-numerical-data-polynomial-transforms
+    url: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [feature_engineering]
+  - id: crash-course-categorical-data-one-hot-encoding
+    url: https://developers.google.com/machine-learning/crash-course/categorical-data/one-hot-encoding
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [feature_engineering]
+  - id: crash-course-categorical-data-issues
+    url: https://developers.google.com/machine-learning/crash-course/categorical-data/issues
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [data_quality, feature_engineering]
+  - id: crash-course-categorical-data-feature-crosses
+    url: https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [feature_engineering]
+  - id: crash-course-overfitting-dividing-datasets
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [validation_design]
+  - id: crash-course-overfitting-overfitting
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [model_selection]
+  - id: crash-course-overfitting-regularization
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/regularization
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [model_selection]
+  - id: crash-course-overfitting-data-characteristics
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [data_quality]
+  - id: crash-course-overfitting-imbalanced-datasets
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [imbalanced_learning]
+  - id: crash-course-classification-accuracy-precision-recall
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [metrics]
+  - id: crash-course-classification-roc-and-auc
+    url: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [metrics]
+  - id: crash-course-classification-prediction-bias
+    url: https://developers.google.com/machine-learning/crash-course/classification/prediction-bias
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [calibration]
+  - id: crash-course-classification-thresholding
+    url: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [calibration, metrics]
+  - id: crash-course-fairness-types-of-bias
+    url: https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [fairness]
+  - id: crash-course-fairness-identifying-bias
+    url: https://developers.google.com/machine-learning/crash-course/fairness/identifying-bias
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [fairness]
+  - id: crash-course-fairness-mitigating-bias
+    url: https://developers.google.com/machine-learning/crash-course/fairness/mitigating-bias
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [fairness]
+  - id: crash-course-production-ml-systems-monitoring
+    url: https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops]
+  - id: crash-course-production-ml-systems-deployment-testing
+    url: https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops]
+  - id: crash-course-production-ml-systems-questions
+    url: https://developers.google.com/machine-learning/crash-course/production-ml-systems/questions
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops]
+  - id: crash-course-production-ml-systems-static-vs-dynamic-training
+    url: https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops]
+  - id: testing-debugging-common-overview
+    url: https://developers.google.com/machine-learning/testing-debugging/common/overview
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [model_selection, reproducibility]
+  - id: testing-debugging-pipeline-production
+    url: https://developers.google.com/machine-learning/testing-debugging/pipeline/production
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [mlops]
+  - id: managing-ml-projects-phases
+    url: https://developers.google.com/machine-learning/managing-ml-projects/phases
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [problem_framing, communication]
+  - id: clustering-clustering-algorithms
+    url: https://developers.google.com/machine-learning/clustering/clustering-algorithms
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [unsupervised]
+  - id: clustering-kmeans-advantages-disadvantages
+    url: https://developers.google.com/machine-learning/clustering/kmeans/advantages-disadvantages
+    format: html
+    license: CC-BY-4.0
+    publisher: Google for Developers
+    disciplines: [unsupervised]
+  - id: mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+    url: https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+    format: html
+    license: CC-BY-4.0
+    publisher: Google Cloud
+    disciplines: [mlops, reproducibility]
+  - id: wiki-leakage-machine-learning
+    url: "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [leakage]
+  - id: wiki-overfitting
+    url: "https://en.wikipedia.org/wiki/Overfitting"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [model_selection]
+  - id: wiki-cross-validation-statistics
+    url: "https://en.wikipedia.org/wiki/Cross-validation_(statistics)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [validation_design]
+  - id: wiki-bias-variance-tradeoff
+    url: "https://en.wikipedia.org/wiki/Bias–variance_tradeoff"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [model_selection]
+  - id: wiki-simpson-s-paradox
+    url: "https://en.wikipedia.org/wiki/Simpson's_paradox"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-multiple-comparisons-problem
+    url: "https://en.wikipedia.org/wiki/Multiple_comparisons_problem"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-data-dredging
+    url: "https://en.wikipedia.org/wiki/Data_dredging"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-bootstrapping-statistics
+    url: "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-confidence-interval
+    url: "https://en.wikipedia.org/wiki/Confidence_interval"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-statistical-significance
+    url: "https://en.wikipedia.org/wiki/Statistical_significance"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-selection-bias
+    url: "https://en.wikipedia.org/wiki/Selection_bias"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics, fairness]
+  - id: wiki-survivorship-bias
+    url: "https://en.wikipedia.org/wiki/Survivorship_bias"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-concept-drift
+    url: "https://en.wikipedia.org/wiki/Concept_drift"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [mlops, time_series_validation]
+  - id: wiki-imputation-statistics
+    url: "https://en.wikipedia.org/wiki/Imputation_(statistics)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [data_cleaning]
+  - id: wiki-missing-data
+    url: "https://en.wikipedia.org/wiki/Missing_data"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [data_quality, data_cleaning]
+  - id: wiki-outlier
+    url: "https://en.wikipedia.org/wiki/Outlier"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [data_cleaning]
+  - id: wiki-feature-engineering
+    url: "https://en.wikipedia.org/wiki/Feature_engineering"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [feature_engineering]
+  - id: wiki-feature-scaling
+    url: "https://en.wikipedia.org/wiki/Feature_scaling"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [feature_engineering]
+  - id: wiki-one-hot
+    url: "https://en.wikipedia.org/wiki/One-hot"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [feature_engineering]
+  - id: wiki-curse-of-dimensionality
+    url: "https://en.wikipedia.org/wiki/Curse_of_dimensionality"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [feature_engineering]
+  - id: wiki-precision-and-recall
+    url: "https://en.wikipedia.org/wiki/Precision_and_recall"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-receiver-operating-characteristic
+    url: "https://en.wikipedia.org/wiki/Receiver_operating_characteristic"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-f-score
+    url: "https://en.wikipedia.org/wiki/F-score"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-brier-score
+    url: "https://en.wikipedia.org/wiki/Brier_score"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [calibration]
+  - id: wiki-probabilistic-classification
+    url: "https://en.wikipedia.org/wiki/Probabilistic_classification"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [calibration]
+  - id: wiki-confusion-matrix
+    url: "https://en.wikipedia.org/wiki/Confusion_matrix"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-mean-absolute-percentage-error
+    url: "https://en.wikipedia.org/wiki/Mean_absolute_percentage_error"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-coefficient-of-determination
+    url: "https://en.wikipedia.org/wiki/Coefficient_of_determination"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [metrics]
+  - id: wiki-gradient-boosting
+    url: "https://en.wikipedia.org/wiki/Gradient_boosting"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [gradient_boosting]
+  - id: wiki-random-forest
+    url: "https://en.wikipedia.org/wiki/Random_forest"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [model_selection]
+  - id: wiki-ensemble-learning
+    url: "https://en.wikipedia.org/wiki/Ensemble_learning"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [ensembling]
+  - id: wiki-hyperparameter-optimization
+    url: "https://en.wikipedia.org/wiki/Hyperparameter_optimization"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [hyperparameter_tuning]
+  - id: wiki-early-stopping
+    url: "https://en.wikipedia.org/wiki/Early_stopping"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [hyperparameter_tuning]
+  - id: wiki-cluster-analysis
+    url: "https://en.wikipedia.org/wiki/Cluster_analysis"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [unsupervised]
+  - id: wiki-silhouette-clustering
+    url: "https://en.wikipedia.org/wiki/Silhouette_(clustering)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [unsupervised]
+  - id: wiki-determining-the-number-of-clusters-in-a-data-set
+    url: "https://en.wikipedia.org/wiki/Determining_the_number_of_clusters_in_a_data_set"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [unsupervised]
+  - id: wiki-principal-component-analysis
+    url: "https://en.wikipedia.org/wiki/Principal_component_analysis"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [unsupervised]
+  - id: wiki-correlation-does-not-imply-causation
+    url: "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-confounding
+    url: "https://en.wikipedia.org/wiki/Confounding"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-regression-toward-the-mean
+    url: "https://en.wikipedia.org/wiki/Regression_toward_the_mean"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-data-cleansing
+    url: "https://en.wikipedia.org/wiki/Data_cleansing"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [data_quality]
+  - id: wiki-exploratory-data-analysis
+    url: "https://en.wikipedia.org/wiki/Exploratory_data_analysis"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [eda]
+  - id: wiki-anscombe-s-quartet
+    url: "https://en.wikipedia.org/wiki/Anscombe's_quartet"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [eda]
+  - id: wiki-stationary-process
+    url: "https://en.wikipedia.org/wiki/Stationary_process"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [time_series_validation]
+  - id: wiki-time-series
+    url: "https://en.wikipedia.org/wiki/Time_series"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [time_series_validation]
+  - id: wiki-shapley-value
+    url: "https://en.wikipedia.org/wiki/Shapley_value"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [interpretability]
+  - id: wiki-explainable-artificial-intelligence
+    url: "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [interpretability]
+  - id: wiki-fairness-machine-learning
+    url: "https://en.wikipedia.org/wiki/Fairness_(machine_learning)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [fairness]
+  - id: wiki-algorithmic-bias
+    url: "https://en.wikipedia.org/wiki/Algorithmic_bias"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [fairness]
+  - id: wiki-mlops
+    url: "https://en.wikipedia.org/wiki/MLOps"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [mlops]
+  - id: wiki-reproducibility
+    url: "https://en.wikipedia.org/wiki/Reproducibility"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [reproducibility]
+  - id: wiki-a-b-testing
+    url: "https://en.wikipedia.org/wiki/A/B_testing"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-power-statistics
+    url: "https://en.wikipedia.org/wiki/Power_(statistics)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-base-rate-fallacy
+    url: "https://en.wikipedia.org/wiki/Base_rate_fallacy"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [statistics]
+  - id: wiki-goodhart-s-law
+    url: "https://en.wikipedia.org/wiki/Goodhart's_law"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [problem_framing]
+  - id: wiki-training-validation-and-test-data-sets
+    url: "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [validation_design]
+  - id: wiki-stratified-sampling
+    url: "https://en.wikipedia.org/wiki/Stratified_sampling"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [validation_design]
+  - id: wiki-mutual-information
+    url: "https://en.wikipedia.org/wiki/Mutual_information"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [eda]
+  - id: wiki-multicollinearity
+    url: "https://en.wikipedia.org/wiki/Multicollinearity"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [eda]
+  - id: wiki-regularization-mathematics
+    url: "https://en.wikipedia.org/wiki/Regularization_(mathematics)"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [model_selection]
+  - id: wiki-isotonic-regression
+    url: "https://en.wikipedia.org/wiki/Isotonic_regression"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [calibration]
+  - id: wiki-platt-scaling
+    url: "https://en.wikipedia.org/wiki/Platt_scaling"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [calibration]
+  - id: wiki-oversampling-and-undersampling-in-data-analysis
+    url: "https://en.wikipedia.org/wiki/Oversampling_and_undersampling_in_data_analysis"
+    format: wikipedia
+    license: CC-BY-SA-4.0
+    publisher: Wikipedia contributors
+    disciplines: [imbalanced_learning]

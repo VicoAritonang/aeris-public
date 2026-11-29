@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "aeris-native"
+version = "0.1.0"
+description = "Optional Rust kernels for the Aeris engine (ADR-0009)"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=2.1"]
+
+[tool.maturin]
+module-name = "aeris_native"
+profile = "release"
+
+[tool.uv]
+# rebuild the extension when the Rust sources change (uv caches path builds otherwise)
+cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "src/**/*.rs" }]

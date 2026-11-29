@@ -1,0 +1,4 @@
+# pnpm 10+ refuses to install while a dependency build script is neither allowed nor denied.
+# es5-ext (via plotly) only prints a message from its postinstall, so it never needs to run.
+allowBuilds:
+  es5-ext: false

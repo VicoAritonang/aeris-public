@@ -1,0 +1,29 @@
+# AERIS Community Edition: API + web UI on http://localhost:8765, workspace in the `aeris-data` volume.
+#   cp .env.example .env      # set AERIS_API_TOKEN (any long random string); LLM keys are optional
+#   docker compose up -d      # the first start builds the image (~10 min)
+#   open http://localhost:8765/?token=<AERIS_API_TOKEN>   (the browser remembers it)
+services:
+  aeris:
+    build: .
+    image: aeris:local
+    env_file: .env
+    environment:
+      # fixed for the container; the host values in .env are for running from source
+      AERIS_HOST: 0.0.0.0
+      AERIS_PORT: "8765"
+      AERIS_WORKSPACE: /data
+      AERIS_API_TOKEN: ${AERIS_API_TOKEN:?Set AERIS_API_TOKEN in .env (any long random string)}
+    ports:
+      # localhost only; change to "8765:8765" to reach it from other machines (keep the token secret)
+      - "127.0.0.1:${AERIS_PORT:-8765}:8765"
+    volumes:
+      - aeris-data:/data
+    restart: unless-stopped
+    # NVIDIA GPU: uncomment (needs the NVIDIA Container Toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+volumes:
+  aeris-data:

@@ -1,0 +1,17 @@
+"""Request schema generated from signature.json for model {{ model_version_id }}."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Instance(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True, protected_namespaces=())
+{% for f in features %}
+    {{ f.ident }}: {{ f.pytype }} = Field({{ f.default }}, alias="{{ f.name }}"{% if f.description %}, description="{{ f.description }}"{% endif %})
+{% endfor %}
+
+
+class PredictRequest(BaseModel):
+    instances: list[Instance] = Field(min_length=1, max_length=10000)
+    return_proba: bool = True

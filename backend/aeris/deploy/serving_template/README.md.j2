@@ -1,0 +1,26 @@
+# Aeris model service: {{ model_version_id }}
+
+- Task: **{{ task_type }}**, target `{{ target }}`, family `{{ family }}`, runtime `{{ runtime }}`
+- Generated: {{ generated_at }}
+
+## Run locally
+```bash
+pip install -r requirements.txt
+{% if runtime == "joblib" %}export PYTHONPATH=vendor   # Windows: set PYTHONPATH=vendor
+{% endif %}uvicorn app.main:app --port 8000
+```
+
+## Docker
+```bash
+docker build -t {{ image_tag }} .
+docker run -p 8000:8000 {{ image_tag }}
+```
+
+## Predict
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" \
+  -d '{{ example_json }}'
+```
+
+Endpoints: `GET /health`, `GET /metadata`, `POST /predict`, `POST /predict/batch` (CSV/Parquet upload),
+`POST /feedback`, `GET /metrics` (Prometheus text). Requests are logged to `prediction_log.jsonl` for drift monitoring.

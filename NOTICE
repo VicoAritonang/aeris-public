@@ -1,0 +1,39 @@
+Aeris (Autonomous Experimentation, Research, Inference & Science)
+Copyright 2026 Vico Aritonang and the Aeris contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------------
+Knowledge base content (backend/aeris/knowledge/data/)
+------------------------------------------------------------------------------
+The built-in knowledge base stores passages from openly licensed documentation
+together with each passage's source URL and license (chunks.jsonl, sources.json).
+Those passages remain under their original licenses:
+
+  - scikit-learn documentation ............ BSD-3-Clause, (c) scikit-learn developers
+  - LightGBM documentation ................ MIT, (c) Microsoft Corporation
+  - XGBoost documentation ................. Apache-2.0, (c) XGBoost contributors
+  - CatBoost documentation ................ Apache-2.0, (c) YANDEX LLC
+  - imbalanced-learn documentation ........ MIT, (c) imbalanced-learn developers
+  - Fairlearn documentation ............... MIT, (c) Fairlearn contributors
+  - Optuna documentation .................. MIT, (c) Preferred Networks, Inc.
+  - Deep Learning Tuning Playbook ......... CC BY 4.0, (c) Google Research
+  - Google for Developers ML guides ....... CC BY 4.0, (c) Google LLC
+  - Google Cloud Architecture Center ...... CC BY 4.0, (c) Google LLC
+  - Wikipedia articles .................... CC BY-SA 4.0, Wikipedia contributors
+                                            (passages from Wikipedia are shared
+                                            under CC BY-SA 4.0; see each
+                                            passage's `url` for attribution)
+
+Practice cards, concepts and relations (cards.jsonl, concepts.jsonl,
+relations.jsonl) were extracted from those passages, or synthesized per
+discipline, by a language model and are written in its own words; cards keep
+the ids of the passages they came from.
+
+------------------------------------------------------------------------------
+Bundled third-party software
+------------------------------------------------------------------------------
+The desktop installer and Docker image bundle Python and JavaScript packages
+(scikit-learn, LightGBM, XGBoost, CatBoost, PyTorch, Optuna, SHAP, Polars,
+FastAPI, React, Plotly and others), each under its own license. TabPFN is an
+optional plugin that is NOT bundled; TabPFN-2.5+ weights are non-commercial.

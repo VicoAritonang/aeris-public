@@ -1,0 +1,162 @@
+[project]
+name = "aeris-ml"
+version = "0.1.0"
+description = "Aeris: an autonomous, auditable data scientist. LLM agent on a typed, reproducible tabular ML engine with a built-in data-science knowledge graph."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Vico Aritonang" }, { name = "Aeris contributors" }]
+keywords = ["automl", "data-science", "machine-learning", "llm-agent", "tabular", "knowledge-graph", "rag", "xgboost", "lightgbm", "onnx"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlmodel>=0.0.22",
+    "alembic>=1.14",
+    "typer>=0.15",
+    "rich>=13.9",
+    "structlog>=24.4",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.12",
+    "polars>=1.20",
+    "pyarrow>=18",
+    "pandas>=2.2",
+    "numpy>=2.1",
+    "fastexcel>=0.12",
+    "charset-normalizer>=3.4",
+    "scikit-learn>=1.7",
+    "imbalanced-learn>=0.13",
+    "lightgbm>=4.5",
+    "xgboost>=2.1",
+    "catboost>=1.2.7",
+    "optuna>=4.1",
+    "shap>=0.46",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "plotly>=5.24",
+    "umap-learn>=0.5.7",
+    "skl2onnx>=1.17",
+    "onnxmltools>=1.12",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "joblib>=1.4",
+    "psutil>=6.1",
+    "python-ulid>=3.0",
+    "openai>=2.0",
+    "tiktoken>=0.8",
+    "jinja2>=3.1",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "markdown>=3.7",
+    "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/VicoAritonang/aeris-public"
+Documentation = "https://github.com/VicoAritonang/aeris-public#readme"
+Issues = "https://github.com/VicoAritonang/aeris-public/issues"
+Changelog = "https://github.com/VicoAritonang/aeris-public/releases"
+
+[project.optional-dependencies]
+dl = ["torch>=2.6"]
+dl-extra = ["pytabkit>=1.2"]
+tabpfn = ["tabpfn>=2.0"]
+text = ["sentence-transformers>=3.3"]
+mlflow = ["mlflow>=2.18"]
+# Rust kernels (ADR-0009); needs a Rust toolchain to build, aeris falls back to NumPy without it
+native = ["aeris-native"]
+
+[project.scripts]
+aeris = "aeris.cli.main:run_cli"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-xdist>=3.6",
+    "hypothesis>=6.120",
+    "coverage>=7.6",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-pyyaml",
+    "types-markdown",
+    "import-linter>=2.1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+aeris-native = { path = "native" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aeris"]
+# the built web UI is git-ignored but must ship in the wheel (frontend: `pnpm build` first)
+artifacts = ["aeris/web/static/**"]
+
+[tool.hatch.build.targets.sdist]
+include = ["aeris", "tests", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]
+artifacts = ["aeris/web/static/**"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "B008", "RUF012", "SIM105", "RUF059", "SIM102", "RUF046", "RUF007", "SIM108"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true
+allow_redefinition = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "live: requires real LLM provider keys / network",
+    "docker: requires docker",
+    "slow: slow tests",
+]
+addopts = "-m 'not live and not docker'"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.importlinter]
+root_package = "aeris"
+
+[[tool.importlinter.contracts]]
+name = "Engine does not depend on agent, llm, api, cli"
+type = "forbidden"
+source_modules = ["aeris.data", "aeris.prep", "aeris.models", "aeris.train", "aeris.eval"]
+forbidden_modules = ["aeris.agent", "aeris.llm", "aeris.api", "aeris.cli"]

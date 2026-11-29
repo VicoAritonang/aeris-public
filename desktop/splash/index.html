@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aeris</title>
+    <style>
+      :root { --bg: #f7f8fa; --fg: #16181d; --muted: #646b78; --accent: #3b5bdb; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0e1015; --fg: #e7e9ee; --muted: #9097a6; --accent: #6d8cff; } }
+      html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, "Segoe UI", sans-serif; }
+      main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+      .spin { width: 28px; height: 28px; border: 3px solid var(--muted); border-top-color: var(--accent); border-radius: 50%; animation: s 0.9s linear infinite; }
+      @keyframes s { to { transform: rotate(360deg); } }
+      p { color: var(--muted); margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h2 style="margin:0">Aeris · Autonomous Experimentation, Research, Inference & Science</h2>
+      <div class="spin"></div>
+      <p>Starting the local engine… (first start can take up to a minute)</p>
+    </main>
+  </body>
+</html>

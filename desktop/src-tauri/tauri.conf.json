@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Aeris",
+  "version": "0.1.0",
+  "identifier": "dev.aeris.autonomous-data-scientist",
+  "build": {
+    "frontendDist": "../splash"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null,
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "externalBin": ["binaries/aeris-server"],
+    "resources": { "../build/dist/aeris-engine/": "aeris-engine/" },
+    "shortDescription": "Autonomous Experimentation, Research, Inference & Science",
+    "longDescription": "LLM agent on a typed, reproducible ML engine: EDA, preparation, training, evaluation and deployment.",
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}

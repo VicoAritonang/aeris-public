@@ -1,0 +1,17 @@
+{
+ "version": "ad4eb25fe4",
+ "built_at": "2026-10-30T10:16:39+00:00",
+ "embedding_model": "openai:text-embedding-3-small",
+ "embedding_dims": 512,
+ "extraction_model": "openai:gpt-4.1-mini",
+ "synthesis_model": "openai:gpt-5.5",
+ "counts": {
+  "sources": 147,
+  "chunks": 1331,
+  "concepts": 4413,
+  "relations": 6111,
+  "cards": 2408,
+  "cards_synthesized": 219
+ },
+ "cost_usd": 1.9327
+}
