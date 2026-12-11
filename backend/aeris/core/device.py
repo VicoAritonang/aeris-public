@@ -17,6 +17,7 @@ import importlib.util
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from collections.abc import Iterator
@@ -257,7 +258,7 @@ def gpu_slot(enabled: bool = True, timeout_s: float = 900.0) -> Iterator[bool]:
 
 def _try_lock(f: Any) -> bool:
     try:
-        if os.name == "nt":
+        if sys.platform == "win32":  # a platform check mypy narrows on, unlike os.name
             import msvcrt
 
             f.seek(0)
@@ -265,7 +266,7 @@ def _try_lock(f: Any) -> bool:
         else:
             import fcntl
 
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[attr-defined]
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         return True
     except OSError:
         return False
@@ -273,7 +274,7 @@ def _try_lock(f: Any) -> bool:
 
 def _unlock(f: Any) -> None:
     try:
-        if os.name == "nt":
+        if sys.platform == "win32":  # a platform check mypy narrows on, unlike os.name
             import msvcrt
 
             f.seek(0)
@@ -281,6 +282,6 @@ def _unlock(f: Any) -> None:
         else:
             import fcntl
 
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)  # type: ignore[attr-defined]
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
     except OSError:
         pass

@@ -237,12 +237,15 @@ def for_run(project, st: RunState, journal_entries=None) -> list[Check]:
     entries = journal_entries if journal_entries is not None else Journal(
         project.run_dir(st.run_id), st.run_id, project.db_path).entries()
     ok_tools = {e.tool for e in entries if e.kind == "tool_result" and e.ok and e.tool}
-    sha, cols = None, None
+    sha: str | None = None
+    cols: list[str] | None = None
     ds = st.dataset_version_id or st.original_dataset_version_id
     if ds:
         try:
             row = project.dataset_row(ds)
-            sha, cols = row.sha256, [c.get("name") if isinstance(c, dict) else str(c) for c in row.columns_json or []]
+            sha = row.sha256
+            cols = [str(c["name"]) if isinstance(c, dict) else str(c) for c in row.columns_json or []
+                    if not isinstance(c, dict) or c.get("name")]
         except Exception:
             pass
     return evaluate(st, ok_tools, seed=project.seed, dataset_sha=sha, columns=cols,

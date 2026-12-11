@@ -66,6 +66,10 @@ class ValidationConfig(BaseModel):
     nested_cv: bool = False
 
 
+Gate = Literal["framing", "data", "selection"]
+ALL_GATES: tuple[Gate, ...] = ("framing", "data", "selection")
+
+
 class AgentConfig(BaseModel):
     mode: Literal["auto", "assisted", "copilot", "manual"] = "auto"
     max_parallel_calls: int = 4
@@ -76,8 +80,7 @@ class AgentConfig(BaseModel):
     knowledge: bool = True  # PLAYBOOK card + consult_knowledge (ADR-0010)
     knowledge_cards: int = 4
     # assisted mode: where the agent stops for a person's sign-off (aeris.standards.GATES)
-    gates: list[Literal["framing", "data", "selection"]] = Field(
-        default_factory=lambda: ["framing", "data", "selection"])
+    gates: list[Gate] = Field(default_factory=lambda: list(ALL_GATES))
 
 
 class BudgetConfig(BaseModel):

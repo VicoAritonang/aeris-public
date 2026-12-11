@@ -48,7 +48,7 @@ def build(project, st: RunState, entries: list[JournalEntry] | None = None) -> d
         cur = sections[-1] if sections else None
         if cur and cur["phase"] == phase:
             return cur
-        sec = {"id": f"s{len(sections)}_{phase}", "phase": phase, "title": TITLES.get(phase, phase.title()),
+        sec: dict[str, Any] = {"id": f"s{len(sections)}_{phase}", "phase": phase, "title": TITLES.get(phase, phase.title()),
                "crisp_dm": CRISP_DM.get(phase), "goal": PHASE_GOALS.get(Phase(phase)) if phase in Phase.__members__
                else None, "cells": [], "summary": None}
         sections.append(sec)
