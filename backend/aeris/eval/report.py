@@ -174,6 +174,14 @@ def render_markdown(d: dict, embed_images: bool = False) -> str:
     L += ["## 9. Reproducibility", ""]
     for k, v in (d.get("repro") or {}).items():
         L.append(f"- {k}: `{v}`")
+    checks = d.get("standards") or []
+    if checks:
+        L += ["", "## 10. Quality checklist", "",
+              "Computed from the run record against published practice (CRISP-DM, ML Test Score, Model Cards, "
+              "Datasheets for Datasets). It shows what the evidence covers; it is not a certification.", "",
+              "| Stage | Check | Status | Evidence | Practice |", "|---|---|---|---|---|"]
+        for c in checks:
+            L.append(f"| {c['stage']} | {c['title']} | **{c['status']}** | {c['evidence']} | {'; '.join(c['refs'])} |")
     return "\n".join(L) + "\n"
 
 

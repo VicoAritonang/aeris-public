@@ -79,7 +79,16 @@ JEV_ROUTES: dict[str, dict[str, list[str] | str]] = {
     "generator": {"model": JEV, "fallbacks": ["openai:gpt-5.4-mini", "groq:openai/gpt-oss-120b"]},
 }
 
-PRESETS = {"default": DEFAULT_ROUTES, "openai": DEFAULT_ROUTES, "free": FREE_ROUTES, "jev": JEV_ROUTES}
+# `mini`: gpt-4o-mini for every role (tool calling, structured outputs and vision), Jev router as the fallback.
+# The preset for deployments whose AERIS_MODEL_ALLOWLIST admits only those two (docs/14 §2d).
+MINI = "openai:gpt-4o-mini"
+MINI_ROUTES: dict[str, dict[str, list[str] | str]] = {
+    role: {"model": MINI, "fallbacks": [JEV]}
+    for role in ("planner", "critic", "vision", "summarizer", "coder", "generator")
+}
+
+PRESETS = {"default": DEFAULT_ROUTES, "openai": DEFAULT_ROUTES, "free": FREE_ROUTES, "jev": JEV_ROUTES,
+           "mini": MINI_ROUTES}
 
 
 def resolve_preset(preset: str | None) -> str:
@@ -87,7 +96,11 @@ def resolve_preset(preset: str | None) -> str:
     OpenAI key -> `openai`; else OpenRouter -> `jev`; else Groq -> `free`; else `offline` (manual mode)."""
     if preset not in (None, "", "auto"):
         return str(preset)
+    from aeris.llm.policy import allowed
+
     if PROVIDERS["openai"].configured:
+        if not allowed(str(DEFAULT_ROUTES["planner"]["model"])) and allowed(MINI):
+            return "mini"  # the allowlist admits gpt-4o-mini but not the default models
         return "openai"
     if PROVIDERS["openrouter"].configured:
         return "jev"

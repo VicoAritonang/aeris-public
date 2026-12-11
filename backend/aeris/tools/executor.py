@@ -100,6 +100,21 @@ def _model_of(ann: Any, inner: bool = False) -> type[BaseModel] | None:
     return None
 
 
+MAX_SAVED_OUTPUT = 2_000_000
+
+
+def save_output(run_dir, call_id: str, out: dict) -> None:
+    """Full tool output for the notebook cell (the journal keeps a trimmed copy). Best effort, size-capped."""
+    try:
+        txt = json.dumps(out, default=str)
+        if len(txt) <= MAX_SAVED_OUTPUT:
+            d = run_dir / "outputs"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"{call_id}.json").write_text(txt, encoding="utf-8")
+    except Exception:
+        pass
+
+
 def call_hash(tool: str, inp: dict) -> str:
     raw = {k: v for k, v in inp.items() if k not in ("rationale", "reason")}
     return hashlib.sha256((tool + json.dumps(raw, sort_keys=True, default=str)).encode()).hexdigest()[:16]
@@ -169,6 +184,7 @@ class Executor:
                 st.seen_call_hashes.append(h)
             summary = tool.summarize(out)
             out_d = out.model_dump(mode="json")
+            save_output(self.project.run_dir(st.run_id), call_id, out_d)
             res = ToolResult(call_id, tool_name, True, out_d, out, None, summary, time.time() - t0)
             self.journal.append(st, actor="executor", kind="tool_result", tool=tool_name, call_id=call_id, ok=True,  # type: ignore[arg-type]
                                 output_summary=summary, output=_trim(out_d))

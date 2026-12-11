@@ -1,6 +1,6 @@
 import { Plot } from '@/components/Plot'
 import { useQuery } from '@tanstack/react-query'
-import { get } from '@/api/client'
+import { authUrl, get } from '@/api/client'
 import type { Artifact } from '@/api/types'
 import type { CSSProperties } from 'react'
 import { plotTheme } from '@/lib/plotTheme'
@@ -18,7 +18,7 @@ export function PlotView({ artifact, height = 380 }: { artifact: Pick<Artifact, 
   })
   if (hasSpec && isLoading) return <Skeleton className="w-full" style={{ height }} />
   if (!hasSpec || isError || !data) {
-    return <img src={`/api/artifacts/${artifact.id}`} alt={artifact.meta_json?.kind} className="mx-auto max-h-[480px] rounded-lg" />
+    return <img src={authUrl(`/api/artifacts/${artifact.id}`)} alt={artifact.meta_json?.kind} className="mx-auto max-h-[480px] rounded-lg" />
   }
   const layout = {
     ...data.layout,

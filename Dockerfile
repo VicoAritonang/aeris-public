@@ -13,7 +13,7 @@ COPY frontend/ ./
 RUN pnpm build
 
 FROM python:3.12-slim AS app
-ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy \
+ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_HTTP_TIMEOUT=300 UV_HTTP_RETRIES=5 \
     AERIS_HOST=0.0.0.0 AERIS_WORKSPACE=/data
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.8 /uv /bin/uv

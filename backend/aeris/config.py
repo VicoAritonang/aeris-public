@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="AERIS_", extra="ignore", env_ignore_empty=True)
 
     workspace: Path = Path.home() / "aeris-workspace"
-    llm_preset: Literal["auto", "default", "openai", "free", "jev", "offline"] = "auto"
+    llm_preset: Literal["auto", "default", "openai", "free", "jev", "mini", "offline"] = "auto"
     llm_cache: Literal["on", "off"] = "on"
     max_workers: int | None = None
     max_upload_mb: int = 1024
@@ -67,7 +67,7 @@ class ValidationConfig(BaseModel):
 
 
 class AgentConfig(BaseModel):
-    mode: Literal["auto", "copilot", "manual"] = "auto"
+    mode: Literal["auto", "assisted", "copilot", "manual"] = "auto"
     max_parallel_calls: int = 4
     max_repair_attempts: int = 2
     max_context_tokens: int = 24000
@@ -75,6 +75,9 @@ class AgentConfig(BaseModel):
     max_steps: int = 80
     knowledge: bool = True  # PLAYBOOK card + consult_knowledge (ADR-0010)
     knowledge_cards: int = 4
+    # assisted mode: where the agent stops for a person's sign-off (aeris.standards.GATES)
+    gates: list[Literal["framing", "data", "selection"]] = Field(
+        default_factory=lambda: ["framing", "data", "selection"])
 
 
 class BudgetConfig(BaseModel):
@@ -106,7 +109,7 @@ class RoleRoute(BaseModel):
 
 
 class LLMConfig(BaseModel):
-    preset: Literal["auto", "default", "openai", "free", "jev", "offline"] | None = None
+    preset: Literal["auto", "default", "openai", "free", "jev", "mini", "offline"] | None = None
     roles: dict[str, RoleRoute] = Field(default_factory=dict)
     max_sample_rows: int = 5
     jev_models: list[str] = Field(default_factory=lambda: ["typesafe/jev-1.14", "typesafe/jev-1.13"])

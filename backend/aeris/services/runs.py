@@ -100,21 +100,73 @@ def cancel_run(app: AppContext, run_id: str) -> None:
 
 
 def post_message(app: AppContext, run_id: str, text: str) -> dict[str, Any]:
-    """User directive / answer / question (docs/06 §11)."""
+    """User directive / answer / question (docs/06 §11). Everything lands in the journal, so in the notebook."""
     r = app.agent_tasks.get(run_id)
     if BROKER.answer(run_id, None, text):
+        _journal(app, run_id, actor="user", kind="message", text=f"Answer: {text}")
         return {"handled_as": "answer"}
     pc, st = find_run(app, run_id)
     if r:
         r.add_directive(text)
     else:
         st.user_directives.append(text)
+        Journal(pc.run_dir(run_id), run_id, pc.db_path).append(st, actor="user", kind="message", text=text)
         pc.save_state(st)
     reply = None
     if text.strip().endswith("?"):
         reply = answer_question(app, pc, st, text, r.llm if r else None)
+        _journal(app, run_id, actor="system", kind="message", text=reply)
         app.bus.emit(run_id, "agent_message", {"text": reply, "kind": "answer"})
     return {"handled_as": "directive", "reply": reply}
+
+
+def _journal(app: AppContext, run_id: str, **kw) -> None:
+    r = app.agent_tasks.get(run_id)
+    if r:
+        r.executor.journal.append(r.st, **kw)
+        r.project.save_state(r.st)
+        return
+    pc, st = find_run(app, run_id)
+    Journal(pc.run_dir(run_id), run_id, pc.db_path).append(st, **kw)
+    pc.save_state(st)
+
+
+def add_note(app: AppContext, run_id: str, text: str) -> dict[str, Any]:
+    """A person's markdown note in the run notebook; it also goes into the report's notes."""
+    r = app.agent_tasks.get(run_id)
+    pc, st = (r.project, r.st) if r else find_run(app, run_id)
+    st.notes.append(f"Reviewer note: {text}")
+    _journal(app, run_id, actor="user", kind="note", text=text)
+    app.bus.emit(run_id, "note_added", {"text": text[:400]})
+    return {"ok": True}
+
+
+def run_cell(app: AppContext, run_id: str, tool: str, inp: dict, rationale: str | None, llm=None):
+    """A person runs a tool cell inside the run (docs/21 §4).
+
+    While the agent is working the person must pause it first (one writer at a time). A paused run or one waiting
+    for a review keeps its phase guardrails (e.g. the holdout stays sealed); a finished run is open like a manual
+    session, phases not enforced.
+    """
+    from aeris.tools.executor import Executor
+
+    r = app.agent_tasks.get(run_id)
+    if r and r.thread and r.thread.is_alive():
+        if r.st.status not in ("paused", "awaiting_approval"):
+            raise AerisError(ErrorCode.PHASE_NOT_ALLOWED, "the agent is working on this run",
+                             hint="pause the run, then run your cell")
+        res = r.executor.execute(tool, inp, "user", rationale)
+        r.project.save_state(r.st)
+        return res
+    pc, st = find_run(app, run_id)
+    mode = st.mode
+    st.mode = "manual"
+    try:
+        res = Executor(app, pc, st, llm=llm).execute(tool, inp, "user", rationale)
+    finally:
+        st.mode = mode
+        pc.save_state(st)
+    return res
 
 
 def answer_question(app: AppContext, pc: ProjectCtx, st: RunState, question: str, llm=None) -> str:

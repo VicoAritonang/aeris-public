@@ -8,6 +8,9 @@ import pytest
 warnings.filterwarnings("ignore")
 os.environ.setdefault("AERIS_JOB_MODE", "thread")
 os.environ.setdefault("AERIS_LLM_PRESET", "offline")
+# hermetic: a developer .env (API token, model allowlist) must not leak into the tests; empty = "not set"
+os.environ["AERIS_API_TOKEN"] = ""
+os.environ["AERIS_MODEL_ALLOWLIST"] = ""
 
 
 @pytest.fixture()

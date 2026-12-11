@@ -326,7 +326,7 @@ function Step({ t, onLocate }: { t: TimelineItem; onLocate: (phase: string) => v
   )
 }
 
-function ApprovalCard({ rid, a }: { rid: string; a: Approval }) {
+export function ApprovalCard({ rid, a }: { rid: string; a: Approval }) {
   const qc = useQueryClient()
   const remove = useRunStore((s) => s.removeProposal)
   const tools = useQuery({ queryKey: ['tools'], queryFn: () => get<ToolInfo[]>('/api/tools'), staleTime: Infinity })

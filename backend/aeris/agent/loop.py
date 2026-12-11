@@ -16,7 +16,7 @@ from aeris.agent.planner import LLMPlanner
 from aeris.agent.search_tree import update_patience
 from aeris.core.phases import missing_criteria
 from aeris.core.state import RunState
-from aeris.core.types import Phase
+from aeris.core.types import PHASE_ORDER, Phase, metric_direction
 from aeris.db import models as dbm
 from aeris.db.session import session_scope
 from aeris.ids import new_id
@@ -29,6 +29,13 @@ log = get_logger("aeris.agent")
 
 TERMINAL = {Phase.DONE, Phase.FAILED, Phase.CANCELLED}
 PARALLEL_SAFE = {"train_candidate"}
+# workspace panel the notebook opens when one of these tools finishes (the agent "driving" the UI, docs/21 §3)
+TOOL_PANEL = {"profile_dataset": "data", "render_plots": "plots", "analyze_plots": "findings",
+              "check_leakage": "findings", "create_pipeline": "pipeline", "preview_pipeline": "pipeline",
+              "train_candidate": "leaderboard", "tune_candidate": "leaderboard", "build_ensemble": "leaderboard",
+              "evaluate_holdout": "quality", "explain_model": "plots", "generate_report": "report"}
+# leaving this phase (via advance_phase) passes through this assisted-mode gate; `selection` guards FINALIZE
+GATE_ON_LEAVE = {Phase.UNDERSTAND: "framing", Phase.EDA: "data"}
 
 
 class ApprovalBroker:
@@ -95,6 +102,7 @@ class AgentRunner:
         self.critic = Critic(self.llm) if self.llm else None
         self.consecutive_planner_errors = 0
         self.t_start = time.time() - state.used.wall_minutes * 60
+        self._panel: str | None = None
 
     # ------------------------------------------------------------------ llm wiring
     def _make_llm(self) -> LLMClient | None:
@@ -186,6 +194,7 @@ class AgentRunner:
                 prev_best = best_node.cv_mean if best_node else None
                 phase_before = st.phase
                 results = self._execute_calls(calls, source)
+                self._drive_ui(results)
                 if phase_before in (Phase.SEARCH, Phase.REFINE) and st.phase == phase_before and any(
                         r.tool in ("train_candidate", "tune_candidate", "build_ensemble") for r in results):
                     if update_patience(st, prev_best):
@@ -266,10 +275,74 @@ class AgentRunner:
         if (adv and not rest) or (adv and all(r.ok for r in out)):
             c = adv[0]
             if self._critic_allows(c):
-                c2 = self._approve(c) if st.mode == "copilot" else c
+                gate = GATE_ON_LEAVE.get(st.phase)
+                if self._gated(gate) and not missing_criteria(st):
+                    c2 = self._gate(gate, c)  # type: ignore[arg-type]
+                else:
+                    c2 = self._approve(c) if st.mode == "copilot" else c
                 if c2 is not None:
                     out.append(self.executor.execute(c2.tool, c2.input, actor, c2.rationale))
         return out
+
+    # ------------------------------------------------------------------ human review gates (assisted mode)
+    def _gated(self, gate: str | None) -> bool:
+        st = self.st
+        return bool(gate) and st.mode == "assisted" and gate in self.cfg.agent.gates and gate not in st.gates_passed
+
+    def _gate(self, gate: str, c: Call) -> Call | None:
+        """Stop for a person's sign-off with the evidence a reviewer needs; returns the (possibly edited) call or
+        None when the reviewer asks for changes (their comment becomes a directive)."""
+        from aeris import standards
+
+        st = self.st
+        title, stage = standards.GATES[gate]
+        checks = [ch.model_dump() for ch in standards.for_run(self.project, st)
+                  if PHASE_ORDER.index(Phase(ch.stage)) <= PHASE_ORDER.index(Phase(stage))]
+        aid = APPROVALS.create(self.app, st.run_id, c.tool, c.input, f"[gate:{gate}] {title}")
+        st.status = "awaiting_approval"
+        self.project.save_state(st)
+        payload = {"approval_id": aid, "gate": gate, "title": title, "tool": c.tool, "input": c.input,
+                   "rationale": c.rationale, "checks": checks, "phase": str(st.phase)}
+        if gate == "selection":
+            payload["candidates"] = self._top_candidates()
+        self.emit("gate_opened", payload)
+        self.emit("ui", {"action": "focus_gate", "gate": gate, "approval_id": aid})
+        self.executor.journal.append(st, actor="system", kind="decision", text=f"Waiting for reviewer: {title}")
+        row = APPROVALS.wait(self.app, aid, self.cancel_event)
+        st.status = "running"
+        if row is None or row.status == "pending":
+            return None
+        self.executor.journal.append(st, actor="user", kind="approval", tool=c.tool,
+                                     text=f"{title}: {row.status}. {row.comment or ''}".strip())
+        self.emit("gate_closed", {"approval_id": aid, "gate": gate, "decision": row.status, "comment": row.comment})
+        if row.status == "rejected":
+            st.user_directives.append(f"Reviewer did not sign off '{title}': {row.comment or 'no reason given'}. "
+                                      "Address this before moving on.")
+            return None
+        st.gates_passed.append(gate)
+        self.project.save_state(st)
+        if row.status == "edited" and row.edited_input_json is not None:
+            return Call(c.tool, row.edited_input_json, c.rationale + " (edited by reviewer)")
+        return c
+
+    def _top_candidates(self, n: int = 6) -> list[dict]:
+        st = self.st
+        d = metric_direction(st.task.primary_metric) if st.task else 1
+        nodes = sorted(st.ok_nodes(), key=lambda x: -d * (x.cv_mean or 0))
+        return [{"trial_id": x.trial_id, "family": x.family, "cv_mean": x.cv_mean, "cv_std": x.cv_std,
+                 "operator": x.operator, "flags": x.flags, "is_best": x.trial_id == st.best_trial_id}
+                for x in nodes[:n]]
+
+    # ------------------------------------------------------------------ workspace
+    def _drive_ui(self, results: list[ToolResult]) -> None:
+        """Open the panel that shows what the agent just produced, so a person following along sees it."""
+        for r in reversed(results):
+            panel = TOOL_PANEL.get(r.tool)
+            if r.ok and panel:
+                if panel != self._panel:
+                    self._panel = panel
+                    self.emit("ui", {"action": "open_panel", "panel": panel, "call_id": r.call_id})
+                return
 
     def _update_critic_requirements(self, calls: list[Call], results: list[ToolResult]) -> None:
         """A critic requirement is satisfied by a successful call of its tool; it expires on a phase change or after two
@@ -403,8 +476,14 @@ class AgentRunner:
         task = st.task
         if st.phase == Phase.FINALIZE:
             if not st.final_model_version_id:
-                r = self._sys("finalize_model", {"rationale": "selection rule: best stable CV, Occam among ties"},
-                              "finalize")
+                c = Call("finalize_model", {"rationale": "selection rule: best stable CV, Occam among ties"}, "finalize")
+                if self._gated("selection"):
+                    c2 = self._gate("selection", c)
+                    if c2 is None:
+                        self._reopen_search()
+                        return
+                    c = c2
+                r = self._sys(c.tool, c.input, c.rationale)
                 if not r.ok:
                     st.phase, st.status, st.error = Phase.FAILED, "failed", f"finalize failed: {r.summary}"
                 return
@@ -413,6 +492,8 @@ class AgentRunner:
                 r = self._sys("evaluate_holdout", {}, "single-use holdout evaluation of the finalized model")
                 if not r.ok:
                     st.holdout_opened = True
+                else:
+                    self.emit("ui", {"action": "open_panel", "panel": "quality", "call_id": r.call_id})
                 return
             if supervised and not any(n.startswith("explained:") for n in st.notes):
                 st.notes.append("explained:")
@@ -442,11 +523,27 @@ class AgentRunner:
                 r = self._sys("generate_report", {"format": "both"}, "final report")
                 if not r.ok:
                     st.phase, st.status, st.error = Phase.FAILED, "failed", f"report failed: {r.summary}"
+                else:
+                    self.emit("ui", {"action": "open_panel", "panel": "report", "call_id": r.call_id})
                 return
             self._sys("finish", {"summary": "run complete", "best_model_version_id": st.final_model_version_id},
                       "finish")
             if st.phase != Phase.DONE:
                 st.phase, st.status = Phase.DONE, "done"
+
+    def _reopen_search(self) -> None:
+        """The reviewer rejected the model choice: go back to REFINE if budget is left, else ask again."""
+        st = self.st
+        b, u = st.budgets, st.used
+        if u.trials < b.max_trials and u.wall_minutes < b.max_wall_minutes:
+            st.phase = Phase.REFINE
+            st.used.rounds_without_improvement = 0
+            st.phase_history.append({"from": "FINALIZE", "to": "REFINE", "summary": "reviewer asked for more work"})
+            self.executor.journal.append(st, actor="user", kind="phase_change",
+                                         text="FINALIZE -> REFINE: reviewer asked for more work")
+            self.emit("phase_changed", {"from": "FINALIZE", "to": "REFINE", "summary": "reviewer asked for more work"})
+        else:
+            self.note("decision", "no budget left for more search; pick a model in the selection gate")
 
     def _compact(self) -> None:
         if self.llm is None or not self.llm.available("summarizer"):

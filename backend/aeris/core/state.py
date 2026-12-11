@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from aeris.core.types import Metric, Phase, TaskType
 
-Mode = Literal["auto", "copilot", "manual"]
+Mode = Literal["auto", "assisted", "copilot", "manual"]
 RunStatus = Literal["created", "running", "paused", "awaiting_approval", "done", "failed", "cancelled"]
 
 
@@ -125,6 +125,10 @@ class RunState(BaseModel):
     critic_blocks: int = 0
     # actions the critic required before the next phase change; cleared when done, on phase change or after 2 failures
     critic_requirements: list[dict] = Field(default_factory=list)
+    # assisted mode: review gates a person has signed off (aeris.standards.GATES)
+    gates_passed: list[str] = Field(default_factory=list)
+    # `present` calls per phase (the agent steering the workspace view; capped per phase)
+    presents: dict[str, int] = Field(default_factory=dict)
     error: str | None = None
 
     def ok_nodes(self) -> list[SearchNode]:

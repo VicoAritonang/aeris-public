@@ -16,7 +16,7 @@ import { ExperimentsPage } from '@/features/experiments/ExperimentsPage'
 import { ModelPage } from '@/features/models/ModelPage'
 import { ProjectPage } from '@/features/projects/ProjectPage'
 import { ProjectsPage } from '@/features/projects/ProjectsPage'
-import { Cockpit } from '@/features/runs/Cockpit'
+import { RunNotebook } from '@/features/notebook/RunNotebook'
 import { RunWizard } from '@/features/runs/RunWizard'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 import { TrialPage } from '@/features/experiments/TrialPage'
@@ -168,7 +168,7 @@ const route0 = createRoute({ getParentRoute: () => app, path: "/projects", compo
 const route1 = createRoute({ getParentRoute: () => app, path: "/p/$pid", component: ProjectPage })
 const route2 = createRoute({ getParentRoute: () => app, path: "/p/$pid/data/$dsid", component: DatasetPage })
 const route3 = createRoute({ getParentRoute: () => app, path: "/p/$pid/runs/new", component: RunWizard })
-const route4 = createRoute({ getParentRoute: () => app, path: "/p/$pid/runs/$rid", component: Cockpit })
+const route4 = createRoute({ getParentRoute: () => app, path: "/p/$pid/runs/$rid", component: RunNotebook })
 const route5 = createRoute({ getParentRoute: () => app, path: "/p/$pid/experiments", component: ExperimentsPage })
 const route6 = createRoute({ getParentRoute: () => app, path: "/p/$pid/trials/$trid", component: TrialPage })
 const route7 = createRoute({ getParentRoute: () => app, path: "/p/$pid/models/$mvid", component: ModelPage })

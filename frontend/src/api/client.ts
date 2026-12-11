@@ -53,6 +53,12 @@ export async function api<T = unknown>(method: string, path: keyof paths | strin
   return data as T
 }
 
+/** URL for an <img>/<a> request, which cannot carry the Authorization header: the token goes in the query. */
+export function authUrl(path: string): string {
+  const t = token()
+  return t ? `${path}${path.includes('?') ? '&' : '?'}token=${encodeURIComponent(t)}` : path
+}
+
 export function toastError(e: unknown) {
   if (e instanceof ApiError) toast.error(`${e.code}: ${e.message}`, { description: e.hint ?? undefined })
   else toast.error(String(e))

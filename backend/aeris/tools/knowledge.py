@@ -90,10 +90,11 @@ def _embed_fn(ctx: ToolContext, kb):
     llm = ctx.llm
     if llm is None or kb.embedding_model is None or getattr(llm, "mock", None) is not None:
         return None
+    from aeris.llm.policy import allowed
     from aeris.llm.providers import PROVIDERS
 
-    if not PROVIDERS[kb.embedding_model.split(":", 1)[0]].configured:
-        return None
+    if not PROVIDERS[kb.embedding_model.split(":", 1)[0]].configured or not allowed(kb.embedding_model):
+        return None  # lexical + graph retrieval only
 
     def fn(texts: list[str]):
         return llm.embed(texts, model_ref=kb.embedding_model, dimensions=kb.embedding_dims)[0]

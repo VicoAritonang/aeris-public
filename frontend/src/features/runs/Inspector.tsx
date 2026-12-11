@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, Maximize2, Minimize2, X } from 'lucide-react'
 import { useEffect, type CSSProperties } from 'react'
-import { get } from '@/api/client'
+import { authUrl, get } from '@/api/client'
 import type { Artifact, RunInfo } from '@/api/types'
 import { Markdown } from '@/components/Markdown'
 import { PlotCard } from '@/components/PlotView'
@@ -57,14 +57,14 @@ export function Inspector({ run, pid, rid, tab, onTab, onClose, wide, onWide, tr
   )
 }
 
-function RunPlots({ pid, rid, tick }: { pid: string; rid: string; tick: number }) {
+export function RunPlots({ pid, rid, tick }: { pid: string; rid: string; tick: number }) {
   const q = useQuery({ queryKey: ['artifacts', pid, rid, 'plot', tick], queryFn: () => get<Artifact[]>(`/api/projects/${pid}/artifacts?kind=plot&run_id=${rid}`) })
   if (!q.data) return <div className="grid gap-4 xl:grid-cols-2">{[0, 1].map((i) => <Skeleton key={i} className="h-80" />)}</div>
   if (!q.data.length) return <Empty title="No plots yet">The agent renders and reads the EDA plots in the Explore phase; diagnostics and SHAP plots follow later.</Empty>
   return <div className="stagger grid gap-4 xl:grid-cols-2">{q.data.map((a, i) => <PlotCard key={a.id} artifact={a} style={{ '--i': Math.min(i, 10) } as CSSProperties} />)}</div>
 }
 
-function Findings({ run }: { run: RunInfo }) {
+export function Findings({ run }: { run: RunInfo }) {
   const f = run.findings ?? []
   if (!f.length) return <Empty title="No findings yet">Findings are facts about your data the agent must act on or explain, e.g. sorted rows, leakage or class imbalance.</Empty>
   return (
@@ -85,16 +85,16 @@ function Findings({ run }: { run: RunInfo }) {
   )
 }
 
-function ReportTab({ rid, ready }: { rid: string; ready: boolean }) {
+export function ReportTab({ rid, ready }: { rid: string; ready: boolean }) {
   const q = useQuery({ queryKey: ['report', rid], queryFn: () => get<string>(`/api/runs/${rid}/report?format=md`), enabled: ready })
   if (!ready) return <Empty title="The report comes at the end">It is written in the Report phase. Every number in it is pulled from the run data, never typed by the LLM.</Empty>
   if (!q.data) return <Spinner />
   return (
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
-        <a href={`/api/runs/${rid}/report/download?format=html`}><Button size="sm" variant="secondary">Download HTML</Button></a>
-        <a href={`/api/runs/${rid}/report/download?format=md`}><Button size="sm" variant="secondary">Download Markdown</Button></a>
-        <a href={`/api/runs/${rid}/report`} target="_blank" rel="noreferrer"><Button size="sm" variant="ghost"><ExternalLink className="size-3.5" />Open full report</Button></a>
+        <a href={authUrl(`/api/runs/${rid}/report/download?format=html`)}><Button size="sm" variant="secondary">Download HTML</Button></a>
+        <a href={authUrl(`/api/runs/${rid}/report/download?format=md`)}><Button size="sm" variant="secondary">Download Markdown</Button></a>
+        <a href={authUrl(`/api/runs/${rid}/report`)} target="_blank" rel="noreferrer"><Button size="sm" variant="ghost"><ExternalLink className="size-3.5" />Open full report</Button></a>
       </div>
       <article className="anim-rise rounded-xl border border-border bg-panel p-7 shadow-sm"><Markdown>{q.data}</Markdown></article>
     </div>

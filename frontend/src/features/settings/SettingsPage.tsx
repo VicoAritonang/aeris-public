@@ -44,7 +44,7 @@ export function SettingsPage() {
     <div className="mx-auto max-w-5xl space-y-6 p-6 lg:p-10">
       <PageHeader title="Settings" meta={<span>Which LLMs drive the agent, and what this machine can run.</span>} />
       <Card className="anim-rise" icon={<PlugZap className="size-4" />} title="LLM providers" actions={<Button size="sm" loading={check.isPending} onClick={() => check.mutate()}>Test connections</Button>}>
-        <div className="mb-2 text-sm">Preset <Badge tone="accent">{prov.data.preset}</Badge>{prov.data.effective_preset && prov.data.effective_preset !== prov.data.preset && <> → <Badge>{prov.data.effective_preset}</Badge></>} <span className="text-xs text-muted">(AERIS_LLM_PRESET = auto | openai | jev | free | offline; keys come from .env and are never shown)</span></div>
+        <div className="mb-2 text-sm">Preset <Badge tone="accent">{prov.data.preset}</Badge>{prov.data.effective_preset && prov.data.effective_preset !== prov.data.preset && <> → <Badge>{prov.data.effective_preset}</Badge></>} <span className="text-xs text-muted">(AERIS_LLM_PRESET = auto | openai | mini | jev | free | offline; keys come from .env and are never shown)</span></div>
         <Table head={['Provider', 'Key', 'Vision', 'Test']}>
           {prov.data.providers.map((p) => {
             const r = check.data?.find((c) => c.id === p.id)

@@ -47,10 +47,12 @@ export const TOOL_INFO: Record<string, string> = {
   advance_phase: 'Moves the run to the next phase once its exit criteria are met.',
   finish: 'Ends the run.',
   run_python: 'Runs sandboxed Python (disabled unless you allow it).',
+  present: 'Opens a workspace panel and points you at a result worth a look.',
 }
 
 export const MODE_INFO = {
-  auto: { label: 'Auto', what: 'The agent plans and runs every step. You watch and can chat.' },
+  auto: { label: 'Auto', what: 'The agent plans and runs every step. You follow along in the notebook.' },
+  assisted: { label: 'Assisted', what: 'The agent does the routine work and stops for your sign-off at the standard checkpoints.' },
   copilot: { label: 'Copilot', what: 'The agent proposes each step. You approve, edit or reject it.' },
   manual: { label: 'Manual', what: 'You call the tools yourself. The agent only advises.' },
 } as const

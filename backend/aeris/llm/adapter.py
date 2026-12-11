@@ -16,6 +16,7 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 from aeris.ids import new_id
+from aeris.llm.policy import allowed as model_allowed
 from aeris.llm.providers import (
     DEFAULT_ROUTES,
     PRESETS,
@@ -39,6 +40,14 @@ class BudgetExhausted(Exception):
 
 class LLMUnavailable(Exception):
     pass
+
+
+QUOTA_CODES = ("insufficient_quota", "credit_balance_exhausted", "billing_hard_limit_reached")
+
+
+def is_quota_error(e: Exception) -> bool:
+    """Out of credits / billing limit: retrying cannot help, so the model is skipped (unlike a transient 429)."""
+    return any(c in str(e) for c in QUOTA_CODES)
 
 
 @dataclass
@@ -141,6 +150,7 @@ class LLMClient:
         self.mock = mock
         self.timeout_s = timeout_s
         self._clients: dict[str, Any] = {}
+        self.dead: dict[str, str] = {}  # model ref -> reason (out of credits): skipped for the rest of this client
         self.total_cost = 0.0
         self.models_used: set[str] = set()
         if mock is not None:
@@ -155,7 +165,7 @@ class LLMClient:
         for ref in refs:
             prov, model = parse_ref(ref)
             p = PROVIDERS.get(prov)
-            if p is None or not p.configured:
+            if p is None or not p.configured or not model_allowed(f"{prov}:{model}") or ref in self.dead:
                 continue
             if need_vision and not model_supports_vision(prov, model):
                 continue
@@ -202,7 +212,11 @@ class LLMClient:
                     raise
                 except Exception as e:
                     last_err = e
-                    log.warning("llm call failed, trying fallback", model=ref, error=str(e)[:300])
+                    if is_quota_error(e):
+                        self.dead[ref] = str(e)[:200]
+                        log.warning("model out of credits; skipped from now on", model=ref)
+                    else:
+                        log.warning("llm call failed, trying fallback", model=ref, error=str(e)[:300])
                     break
                 if response_model is not None:
                     try:
@@ -233,6 +247,8 @@ class LLMClient:
         p = PROVIDERS.get(prov)
         if p is None or not p.configured:
             raise LLMUnavailable(f"embedding provider {prov!r} is not configured")
+        if not model_allowed(f"{prov}:{model}"):
+            raise LLMUnavailable(f"embedding model {prov}:{model} is not in AERIS_MODEL_ALLOWLIST")
         price = price_for(prov, model)["input"]
         out: list[list[float]] = []
         cost = 0.0
@@ -335,7 +351,7 @@ class LLMClient:
                 return r.model_dump()
             except (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError,
                     openai.InternalServerError) as e:
-                if attempt == 3:
+                if attempt == 3 or is_quota_error(e):
                     raise
                 ra = None
                 try:

@@ -37,7 +37,7 @@ describe('goodness', () => {
 describe('glossary', () => {
   it('explains every phase and mode', () => {
     for (const p of PHASES) expect(PHASE_INFO[p]?.what).toBeTruthy()
-    expect(Object.keys(MODE_INFO)).toEqual(['auto', 'copilot', 'manual'])
+    expect(Object.keys(MODE_INFO)).toEqual(['auto', 'assisted', 'copilot', 'manual'])
   })
   it('explains the core agent tools (names from docs/07)', () => {
     for (const t of ['profile_dataset', 'render_plots', 'analyze_plots', 'check_leakage', 'set_task', 'create_split', 'train_candidate', 'tune_candidate', 'evaluate_holdout', 'finalize_model', 'export_model', 'generate_report'])

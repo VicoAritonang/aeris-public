@@ -13,7 +13,7 @@ export const TOOL_SCENE: Record<string, Scene> = {
   diagnose_trial: 'eval', compare_trials: 'eval', optimize_threshold: 'eval', evaluate_holdout: 'eval',
   explain_model: 'explain',
   finalize_model: 'ship', export_model: 'ship', deploy_model: 'ship',
-  generate_report: 'report', write_note: 'report',
+  generate_report: 'report', write_note: 'report', present: 'report',
 }
 
 /** Phase → scene for the larger "now" panel. */

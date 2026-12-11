@@ -113,6 +113,27 @@ cd ../frontend && pnpm dev                    # optional: UI development with ho
 ```
 Windows shortcut: `.\start.ps1` installs the environment on first run, starts the server and opens the browser.
 
+## The run notebook
+
+A run is a live notebook, not a chat. The agent writes it cell by cell (one typed tool call per cell, with its
+rationale, input and a rich output: profile tables, plots, leakage scores, CV scores with error bars, holdout
+scores with 95% CIs, feature importance) in sections that follow CRISP-DM. It also drives the workspace: the
+notebook follows its cursor, and it opens the side panel (data, plots, findings, pipeline, models, quality,
+report) that shows what it just produced. Scroll and you take over; one click follows it again.
+
+- **Assisted mode (default in the wizard).** The agent does the routine, standardized work on its own and stops for
+  your sign-off at three checkpoints: problem framing, data readiness, and model selection (before the single-use
+  holdout is opened). Each gate shows the evidence and the checklist for the phase; sign off, pick another model,
+  or request changes with a comment the agent must address.
+- **Quality checklist.** Every run is scored, from its record and never from LLM text, against published practice:
+  CRISP-DM, Google's ML Test Score, Model Cards, Datasheets for Datasets, leakage auditing and human oversight. It
+  appears beside the notebook, in each gate and as a section of the report. It is a checklist, not a certification.
+- **Work alongside the agent.** Instruct it, ask about a decision, add a markdown note, or pause it and run a tool
+  cell yourself (re-run any cell with edited input). Download the run as an `.ipynb` that replays every step.
+- **Model allowlist.** `AERIS_MODEL_ALLOWLIST=openai:gpt-4o-mini,openrouter:typesafe/jev*` restricts every request
+  (chat, embeddings, Jev decisions) to those models; `AERIS_LLM_PRESET=mini` routes all roles to gpt-4o-mini with
+  the Jev router as fallback.
+
 ## How a run works
 
 `UNDERSTAND → EDA → PREPARE → BASELINE → SEARCH → REFINE → FINALIZE → REPORT`. A planner LLM picks typed tool calls,

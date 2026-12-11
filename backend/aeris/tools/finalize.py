@@ -427,6 +427,10 @@ class GenerateReport(Tool):
                 "risks": risks, "repro": {**env_info(), "seed": ctx.seed, "dataset_version": st.dataset_version_id,
                                           "split": st.split_id, "prompt_versions": st.prompt_versions,
                                           "llm_cost_usd": round(st.used.llm_usd, 4)}}
+        from aeris import standards
+
+        data["standards"] = [c.model_dump() for c in standards.for_run(ctx.project, st, entries)
+                             if c.status != "na"]
         removed: list[str] = []
         if ctx.llm is not None and ctx.llm.available("summarizer"):
             try:

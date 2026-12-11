@@ -26,12 +26,12 @@ class RunCreate(BaseModel):
     dataset_version_id: str | None = None
     builtin: str | None = None
     goal: str
-    mode: Literal["auto", "copilot", "manual"] = "auto"
+    mode: Literal["auto", "assisted", "copilot", "manual"] = "auto"
     task: dict | None = None
     budgets: dict | None = None
     target_score: float | None = None
     allow: dict | None = None
-    llm_preset: Literal["auto", "default", "openai", "free", "jev", "offline"] | None = None
+    llm_preset: Literal["auto", "default", "openai", "free", "jev", "mini", "offline"] | None = None
 
 
 def _run_out(app: AppContext, row: dbm.Run) -> dict:
@@ -179,6 +179,87 @@ def report_download(rid: str, format: str = "html", app: AppContext = Depends(ap
     pc, _st = R.find_run(app, rid)
     p = pc.run_dir(rid) / ("report.html" if format == "html" else "report.md")
     return FileResponse(p, filename=f"aeris_report_{rid}.{'html' if format == 'html' else 'md'}")
+
+
+# ---------------------------------------------------------------- notebook (docs/21)
+@router.get("/runs/{rid}/notebook")
+def notebook(rid: str, app: AppContext = Depends(app_ctx)):
+    from aeris import notebook as nb
+    from aeris import standards
+
+    pc, st = R.find_run(app, rid)
+    entries = Journal(pc.run_dir(rid), rid, pc.db_path).entries()
+    checks = standards.for_run(pc, st, entries)
+    return {**nb.build(pc, st, entries), "standards": [c.model_dump() for c in checks],
+            "standards_summary": standards.summary(checks), "gates": pc.config.agent.gates,
+            "gates_passed": st.gates_passed}
+
+
+@router.get("/runs/{rid}/standards")
+def run_standards(rid: str, app: AppContext = Depends(app_ctx)):
+    from aeris import standards
+
+    pc, st = R.find_run(app, rid)
+    checks = standards.for_run(pc, st)
+    return {"checks": [c.model_dump() for c in checks], "summary": standards.summary(checks)}
+
+
+@router.get("/runs/{rid}/cells/{call_id}/output")
+def cell_output(rid: str, call_id: str, app: AppContext = Depends(app_ctx)):
+    from aeris import notebook as nb
+
+    pc, _st = R.find_run(app, rid)
+    out = nb.full_output(pc, rid, call_id)
+    if out is None:
+        raise AerisError(ErrorCode.UNKNOWN_ID, f"no stored output for {call_id}")
+    return out
+
+
+class CellBody(BaseModel):
+    tool: str
+    input: dict = {}
+    rationale: str | None = None
+
+
+@router.post("/runs/{rid}/cells")
+async def run_cell(rid: str, body: CellBody, app: AppContext = Depends(app_ctx)):
+    from fastapi import HTTPException
+
+    from aeris.api.deps import STATUS
+    from aeris.api.routes.projects import _manual_llm
+
+    pc, _st = R.find_run(app, rid)
+    res = await asyncio.to_thread(R.run_cell, app, rid, body.tool, body.input, body.rationale or "run by a person",
+                                  _manual_llm(app, pc))
+    if not res.ok:
+        raise HTTPException(status_code=STATUS.get(res.error.code, 400),  # type: ignore[union-attr]
+                            detail={"error": res.error.model_dump(mode="json")})  # type: ignore[union-attr]
+    return {"call_id": res.call_id, "summary": res.summary, "duration_s": round(res.duration_s, 3)}
+
+
+class NoteBody(BaseModel):
+    text: str
+
+
+@router.post("/runs/{rid}/notes")
+async def add_note(rid: str, body: NoteBody, app: AppContext = Depends(app_ctx)):
+    if not body.text.strip():
+        raise AerisError(ErrorCode.SCHEMA_INVALID, "empty note")
+    return await asyncio.to_thread(R.add_note, app, rid, body.text.strip())
+
+
+@router.get("/runs/{rid}/notebook.ipynb")
+def notebook_ipynb(rid: str, app: AppContext = Depends(app_ctx)):
+    from fastapi.responses import Response
+
+    from aeris import notebook as nb
+
+    pc, st = R.find_run(app, rid)
+    data = nb.to_ipynb(pc, st, nb.build(pc, st))
+    import json
+
+    return Response(json.dumps(data, indent=1, default=str), media_type="application/x-ipynb+json",
+                    headers={"Content-Disposition": f'attachment; filename="aeris_{rid}.ipynb"'})
 
 
 @router.get("/runs/{rid}/llm-calls")

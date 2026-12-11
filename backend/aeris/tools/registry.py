@@ -10,10 +10,10 @@ from aeris.tools.base import Tool
 
 @lru_cache
 def _all() -> dict[str, Tool]:
-    from aeris.tools import data, eda, eval, finalize, jev, knowledge, meta, model, prep, split, task
+    from aeris.tools import data, eda, eval, finalize, jev, knowledge, meta, model, prep, split, task, ui
 
     out: dict[str, Tool] = {}
-    for mod in (data, eda, task, prep, split, model, eval, finalize, meta, knowledge, jev):
+    for mod in (data, eda, task, prep, split, model, eval, finalize, meta, knowledge, jev, ui):
         for t in mod.TOOLS:
             out[t.name] = t
     return out

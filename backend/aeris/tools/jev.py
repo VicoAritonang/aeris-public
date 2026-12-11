@@ -48,7 +48,14 @@ def jev_client(ctx: ToolContext, models: list[str] | None = None) -> JevClient:
             raise AerisError(ErrorCode.BUDGET_EXHAUSTED, f"LLM budget ${st.budgets.max_llm_usd} would be exceeded "
                              "by Jev calls", retryable=False)
 
-    cli = JevClient(models=models or ctx.project.config.llm.jev_models or list(JEV_MODELS),
+    from aeris.llm.policy import allowed
+
+    wanted = models or ctx.project.config.llm.jev_models or list(JEV_MODELS)
+    permitted = [m for m in wanted if mock is not None or allowed(f"openrouter:{m}")]
+    if not permitted:
+        raise AerisError(ErrorCode.TOOL_DISABLED, f"no Jev model in {wanted} is in AERIS_MODEL_ALLOWLIST",
+                         retryable=False)
+    cli = JevClient(models=permitted,
                     cache_path=ctx.app.workspace.meta_dir / "jev_cache.sqlite", budget_check=budget, mock=mock)
     return cli
 

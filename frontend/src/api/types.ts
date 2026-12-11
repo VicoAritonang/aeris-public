@@ -97,10 +97,12 @@ export interface Finding {
   note?: string | null
 }
 
+export type RunMode = 'auto' | 'assisted' | 'copilot' | 'manual'
+
 export interface RunInfo {
   id: string
   project_id: string
-  mode: 'auto' | 'copilot' | 'manual'
+  mode: RunMode
   status: string
   phase: Phase
   goal: string
@@ -271,4 +273,90 @@ export type RunEvent =
   | { type: 'agent_message'; seq: number; text: string; kind: string; options?: string[] }
   | { type: 'budget'; seq: number; used: Usage; limits: Budgets }
   | { type: 'run_finished'; seq: number; status: string; best_model_version_id?: string }
+  | ({ type: 'gate_opened'; seq: number } & GateInfo)
+  | { type: 'gate_closed'; seq: number; approval_id: string; gate: string; decision: string; comment?: string | null }
+  | { type: 'ui'; seq: number; action: 'open_panel' | 'present' | 'focus_gate'; panel?: StagePanel; ref_id?: string | null; narration?: string; call_id?: string; gate?: string; approval_id?: string }
+  | { type: 'note_added'; seq: number; text: string }
   | { type: 'heartbeat' | 'pong'; seq?: number }
+
+export type StagePanel = 'data' | 'plots' | 'findings' | 'pipeline' | 'leaderboard' | 'quality' | 'report'
+
+export type CheckStatus = 'pass' | 'warn' | 'fail' | 'pending' | 'manual' | 'na'
+
+export interface QualityCheck {
+  id: string
+  stage: string
+  title: string
+  status: CheckStatus
+  evidence: string
+  refs: string[]
+}
+
+export interface GateCandidate {
+  trial_id: string
+  family: string
+  cv_mean?: number | null
+  cv_std?: number | null
+  operator: string
+  flags: string[]
+  is_best: boolean
+}
+
+export interface GateInfo {
+  approval_id: string
+  gate: 'framing' | 'data' | 'selection'
+  title: string
+  tool: string
+  input: Record<string, unknown>
+  rationale?: string
+  checks: QualityCheck[]
+  phase: string
+  candidates?: GateCandidate[]
+}
+
+export interface NotebookCell {
+  id: string
+  seq: number
+  ts: string
+  phase: string
+  type: 'tool' | 'note' | 'message' | 'review' | 'decision' | 'approval'
+  actor: string
+  call_id?: string
+  tool?: string
+  rationale?: string | null
+  input?: Record<string, unknown> | null
+  status?: 'running' | 'ok' | 'error'
+  summary?: string | null
+  error?: { code: string; message: string; hint?: string | null } | null
+  output?: Record<string, unknown> | null
+  has_full_output?: boolean
+  duration_s?: number | null
+  text?: string | null
+}
+
+export interface NotebookSection {
+  id: string
+  phase: string
+  title: string
+  crisp_dm?: string | null
+  goal?: string | null
+  cells: NotebookCell[]
+  summary?: string | null
+  exit_to?: string
+  n_tools: number
+  n_errors: number
+}
+
+export interface NotebookDoc {
+  run_id: string
+  phase: string
+  status: string
+  mode: RunMode
+  goal: string
+  sections: NotebookSection[]
+  last_seq: number
+  standards: QualityCheck[]
+  standards_summary: { counts: Record<string, number>; passed: number; applicable: number; score: number | null }
+  gates: string[]
+  gates_passed: string[]
+}

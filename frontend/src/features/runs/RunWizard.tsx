@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearch } from '@tanstack/react-router'
-import { Bot, Clock, Coins, Cpu, Hand, Hash, Play, Sparkles, Target, Users } from 'lucide-react'
+import { Bot, Clock, Coins, Cpu, Hand, Hash, Play, ShieldCheck, Sparkles, Target, Users } from 'lucide-react'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { get, post, toastError } from '@/api/client'
-import type { DatasetProfile, DatasetVersion, RunInfo } from '@/api/types'
+import type { DatasetProfile, DatasetVersion, RunInfo, RunMode } from '@/api/types'
 import { Badge, Button, Card, Crumbs, Input, Label, PageHeader, Select, Spinner, Switch, Textarea } from '@/components/ui'
 import { MODE_INFO } from '@/lib/glossary'
 import { cn } from '@/lib/utils'
@@ -24,13 +24,14 @@ const GOAL_EXAMPLES = [
 
 const PRESETS = [
   { value: '', label: 'Server default', what: 'Project/server setting; "auto" picks OpenAI, OpenRouter or Groq from the keys you have.' },
+  { value: 'mini', label: 'GPT-4o mini + Jev', what: 'gpt-4o-mini for every role (tools, vision), Jev router as fallback. Low cost.' },
   { value: 'jev', label: 'Jev Router', what: 'OpenRouter; picks the model and reasoning effort per call.' },
   { value: 'default', label: 'OpenAI', what: 'gpt-5.4-mini planner, gpt-5.5 critic and vision.' },
   { value: 'free', label: 'Free tier', what: 'Groq gpt-oss. No vision, so plots are read as numbers only.' },
   { value: 'offline', label: 'Offline', what: 'Deterministic heuristic planner. No LLM, no cost.' },
 ]
 
-const MODE_ICON = { auto: <Bot className="size-5" />, copilot: <Users className="size-5" />, manual: <Hand className="size-5" /> }
+const MODE_ICON = { auto: <Bot className="size-5" />, assisted: <ShieldCheck className="size-5" />, copilot: <Users className="size-5" />, manual: <Hand className="size-5" /> }
 
 export function RunWizard() {
   const { pid } = useParams({ strict: false }) as { pid: string }
@@ -39,7 +40,7 @@ export function RunWizard() {
   const datasets = useQuery({ queryKey: ['datasets', pid], queryFn: () => get<DatasetVersion[]>(`/api/projects/${pid}/datasets`) })
   const [ds, setDs] = useState<string>(search.ds ?? '')
   const [goal, setGoal] = useState('')
-  const [mode, setMode] = useState<'auto' | 'copilot' | 'manual'>('auto')
+  const [mode, setMode] = useState<RunMode>('assisted')
   const [specify, setSpecify] = useState(false)
   const [target, setTarget] = useState('')
   const [task, setTask] = useState('')
@@ -129,8 +130,8 @@ export function RunWizard() {
       </Section>
 
       <Section n={2} title="How involved do you want to be?" style={{ '--i': 1 } as CSSProperties}>
-        <div role="radiogroup" className="grid gap-2 sm:grid-cols-3">
-          {(['auto', 'copilot', 'manual'] as const).map((m) => (
+        <div role="radiogroup" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {(['auto', 'assisted', 'copilot', 'manual'] as const).map((m) => (
             <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
               className={cn('lift relative rounded-xl border p-4 text-left transition-[border-color,box-shadow,background-color]', mode === m ? 'border-accent/60 bg-accent/[.05] shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_14%,transparent)]' : 'border-border bg-panel hover:border-border-strong')}>
               <span className={cn('mb-3 grid size-9 place-items-center rounded-lg border transition-colors [&>svg]:size-[18px]', mode === m ? 'border-transparent bg-accent text-accent-fg shadow-[var(--btn-hi)]' : 'border-border bg-panel2 text-muted')}>{MODE_ICON[m]}</span>
