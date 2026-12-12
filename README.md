@@ -72,13 +72,33 @@ No LLM key? Set `AERIS_LLM_PRESET=offline` in `.env` to use the built-in heurist
 The port is bound to `127.0.0.1` only; every API call needs the token. Before exposing it to a network, put it behind
 HTTPS (a reverse proxy) and keep the token secret.
 
+## Windows app
+
+A desktop app with everything bundled: no Python, no Docker, no terminal.
+
+1. Download `Aeris_x.y.z_x64-setup.exe` from the [latest release](https://github.com/VicoAritonang/aeris-public/releases/latest)
+   (about 400 MB).
+2. Run it. It installs for your user only, so it needs no administrator rights. The installer is not code-signed yet,
+   so Windows SmartScreen shows "Windows protected your PC": click **More info → Run anyway**.
+3. Start **Aeris** from the Start menu. The first start takes a few seconds longer; the window then
+   opens the same web UI as the other editions.
+
+| | |
+|---|---|
+| Your data | projects, runs, models and reports live in `%USERPROFILE%eris-workspace` (menu: Open workspace folder). Set the `AERIS_WORKSPACE` environment variable to use another folder |
+| LLM key | optional. Set it as a user environment variable, e.g. `setx OPENAI_API_KEY "sk-..."` in a terminal (or `GROQ_API_KEY` for the free tier, `OPENROUTER_API_KEY`), then restart the app. Settings → LLM providers shows whether a key is found. Without a key, use manual mode or the offline planner |
+| Network | the engine listens on `127.0.0.1` only and stops when you close the app |
+| GPU | the bundled PyTorch is the CPU build; for GPU deep learning use the Python package or Docker |
+| Upgrade | install the newer release over the old one; your workspace is kept |
+| Uninstall | Settings → Apps → Installed apps → Aeris. The workspace folder is left in place |
+
 ## Other ways to install
 
 | You are... | Use |
 |---|---|
-| A data scientist / developer | from source (below), or `pipx install "aeris-ml[dl]"` once the first release is on PyPI, then `aeris serve --open` |
-| On Windows and prefer an app | the installer `Aeris_x.y.z_x64-setup.exe` from [Releases](https://github.com/VicoAritonang/aeris-public/releases) (from the first tagged release) |
-| On a server | `docker run -p 8765:8765 -v aeris-data:/data -e AERIS_API_TOKEN=change-me -e OPENAI_API_KEY=... ghcr.io/vicoaritonang/aeris-public` (published by the release workflow) |
+| A data scientist / developer | `pipx install "aeris-ml[dl]"` ([PyPI](https://pypi.org/project/aeris-ml/)) or from source (below), then `aeris serve --open` |
+| On Windows and prefer an app | the [Windows app](#windows-app) installer |
+| On a server | `docker run -p 8765:8765 -v aeris-data:/data -e AERIS_API_TOKEN=change-me -e OPENAI_API_KEY=... ghcr.io/vicoaritonang/aeris-public` |
 | Without a GPU at home | the [Colab notebook](notebooks/aeris_colab.ipynb) (free T4 GPU) |
 
 Add an LLM key to the environment or a `.env` file (`OPENAI_API_KEY`, `OPENROUTER_API_KEY` or `GROQ_API_KEY`). Then:
