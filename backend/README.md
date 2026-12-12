@@ -3,7 +3,7 @@
 **Aeris** (Autonomous Experimentation, Research, Inference & Science) is a local-first platform where an LLM agent
 works like a senior data scientist on top of a deterministic, typed ML engine. Give it a table and a goal in plain
 language; it profiles the data, reads the EDA plots, checks for leakage, designs the validation, trains and tunes
-23 model families (linear to gradient boosting to tabular deep learning), compares them statistically, explains the
+26 model families (linear to gradient boosting to tabular deep learning), compares them statistically, explains the
 winner, exports ONNX and deploys a FastAPI service. Every step is a typed tool call with a rationale you can inspect,
 edit and replay.
 

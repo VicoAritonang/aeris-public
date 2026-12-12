@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import sys
@@ -891,6 +892,10 @@ def run_cli() -> None:
         import multiprocessing
 
         multiprocessing.freeze_support()
+        # piped or redirected output falls back to the ANSI code page, which can't encode the arrows and ticks we print
+        for stream in (sys.stdout, sys.stderr):
+            if isinstance(stream, io.TextIOWrapper) and (stream.encoding or "").lower() != "utf-8":
+                stream.reconfigure(encoding="utf-8", errors="replace")
     app()
 
 

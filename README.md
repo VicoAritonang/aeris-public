@@ -14,7 +14,7 @@ Autonomous Experimentation, Research, Inference &amp; Science</p>
 
 Give Aeris a table and a goal in plain language ("predict churn; recall matters"). An LLM agent then works like a
 senior data scientist on top of a **deterministic, typed ML engine**: it profiles the data, reads the EDA plots,
-checks for leakage, designs the validation, cleans and engineers features, trains and tunes 23 model families (linear
+checks for leakage, designs the validation, cleans and engineers features, trains and tunes 26 model families (linear
 models, gradient boosting, tabular deep learning), compares candidates statistically, explains the winner, exports
 ONNX and deploys a REST service.
 
@@ -145,7 +145,7 @@ holdout access before FINALIZE, fold-safe preprocessing, leakage checks) are enf
 
 | Area | State |
 |---|---|
-| Engine (profiling, 16 EDA plots, cleaning, leakage checks, splits, prep compiler, 23 model families incl. PyTorch tabular DL, CV/HPO/ensembles/clustering, evaluation, SHAP, ONNX export with parity) | done, tested |
+| Engine (profiling, 16 EDA plots, cleaning, leakage checks, splits, prep compiler, 26 model families incl. PyTorch tabular DL, CV/HPO/ensembles/clustering, evaluation, SHAP, ONNX export with parity) | done, tested |
 | Agent (33 typed tools, planner/critic/vision, offline heuristic planner, budgets, copilot approvals, journal, resume, replay) | done; live OpenAI run on Iris: holdout F1 1.0 for $0.34; Titanic: detected and dropped the leaky `alive` column, holdout ROC-AUC 0.839 |
 | Knowledge graph + RAG | done: PLAYBOOK context, `consult_knowledge`, Knowledge page, `aeris knowledge` CLI, user knowledge bases |
 | GPU acceleration | done: per-trial device plan, GPU slot, CPU fallback, portable models |
