@@ -191,7 +191,8 @@ class Builder:
                 if len(done) % 100 == 0:
                     self.log(f"  extracted {len(done)}/{len(chunks)} (${self.budget.spent:.2f})")
 
-        self.llm._client(self.cfg.extraction_model.split(":", 1)[0])
+        if self.llm.mock is None:  # a mocked client never reaches a provider, so there is no client to build
+            self.llm._client(self.cfg.extraction_model.split(":", 1)[0])
         with ThreadPoolExecutor(self.cfg.workers) as ex:
             list(ex.map(one, chunks))
         self.log(f"extraction: {len(done)}/{len(chunks)} chunks, ${self.budget.spent:.2f}")
